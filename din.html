@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យ ICT ខេត្តព្រៃវែង</title>
+    <link href="https://fonts.googleapis.com/css2?family=Moul&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --district-badge: #e0f2fe;
+            --district-text: #0369a1;
+            --cluster-badge: #fef3c7;
+            --cluster-text: #b45309;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            padding: 0 0 20px 0;
+            line-height: 1.6;
+        }
+
+        /* Top Header Styling with Moul Font */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border-bottom: 5px solid #3b82f6;
+        }
+
+        .app-header h1 {
+            font-family: 'Moul', cursive;
+            font-size: 30px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .app-header p {
+            font-size: 16px;
+            color: #93c5fd;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .main-container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Statistical Counter Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 5px solid var(--primary-light);
+        }
+
+        .stat-card.cluster-card {
+            border-left-color: #f59e0b;
+        }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-card:nth-child(1) .stat-icon {
+            background-color: #eff6ff;
+            color: #3b82f6;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .stat-info h3 {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-info .counter {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Controls Section (Search & Tabs) */
+        .controls-card {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .search-box-wrapper {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .search-box-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 52px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 15px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.25s ease;
+            color: var(--text-dark);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Tabs Interface */
+        .tab-bar {
+            display: flex;
+            gap: 12px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 2px;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 12px 24px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .tab-button:hover {
+            color: var(--primary-light);
+        }
+
+        .tab-button.active {
+            color: var(--primary);
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* Data Tables Styling */
+        .table-container {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .tab-content {
+            display: none;
+            animation: slideUp 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .responsive-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 16px 20px;
+            font-size: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .col-id {
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-muted);
+            width: 70px;
+        }
+
+        .name-highlight {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Badges Styling */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-district {
+            background-color: var(--district-badge);
+            color: var(--district-text);
+        }
+
+        .badge-cluster {
+            background-color: var(--cluster-badge);
+            color: var(--cluster-text);
+        }
+
+        .no-data-msg {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 16px;
+            display: none;
+        }
+
+        /* Footer */
+        .app-footer {
+            text-align: center;
+            padding: 24px;
+            margin-top: 30px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        .app-footer strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .app-header h1 { font-size: 22px; }
+            .tab-button { padding: 10px 14px; font-size: 14px; }
+            th, td { padding: 12px 14px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យ ICT ខេត្តព្រៃវែង</h1>
+        <p><i class="fa-solid fa-graduation-cap"></i> បញ្ជីឈ្មោះផ្លូវការមន្ត្រីព័ត៌មានវិទ្យា និងបច្ចេកវិទ្យាអប់រំ តាមបណ្តាកម្រងសាលា និងក្រុង-ស្រុក</p>
+    </header>
+
+    <main class="main-container">
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-building-shield"></i></div>
+                <div class="stat-info">
+                    <h3>មន្ត្រី ICT ក្រុង-ស្រុក សរុប</h3>
+                    <div class="counter" id="count-district">0 នាក់</div>
+                </div>
+            </div>
+            <div class="stat-card cluster-card">
+                <div class="stat-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="stat-info">
+                    <h3>មន្ត្រី ICT កម្រងសាលា សរុប</h3>
+                    <div class="counter" id="count-cluster">0 នាក់</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls-card">
+            <div class="search-box-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="app-search" class="search-input" placeholder="ស្វែងរកឈ្មោះ មន្ត្រី, តួនាទី ឬឈ្មោះស្រុក/កម្រងសាលា...">
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-button active" onclick="switchView('district-tab-content', this)">
+                    <i class="fa-solid fa-building-columns"></i> មន្ត្រី ICT ក្រុង-ស្រុក
+                </button>
+                <button class="tab-button" onclick="switchView('cluster-tab-content', this)">
+                    <i class="fa-solid fa-school"></i> មន្ត្រី ICT កម្រងសាលា
+                </button>
+            </div>
+        </section>
+
+        <section class="table-container">
+            
+            <div id="district-tab-content" class="tab-content active">
+                <div class="responsive-table">
+                    <table id="table-district">
+                        <thead>
+                            <tr>
+                                <th class="col-id">ល.រ</th>
+                                <th>គោរមងារ</th>
+                                <th>នាមត្រកូល និងនាមខ្លួន</th>
+                                <th>តួនាទី / មុខតំណែង</th>
+                                <th>ទីកន្លែងបម្រើការងារ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-district"></tbody>
+                    </table>
+                </div>
+                <div id="no-data-district" class="no-data-msg">
+                    <i class="fa-solid fa-folder-open"></i> មិនមានទិន្នន័យស្របនឹងការស្វែងរករបស់អ្នកឡើយ។
+                </div>
+            </div>
+
+            <div id="cluster-tab-content" class="tab-content">
+                <div class="responsive-table">
+                    <table id="table-cluster">
+                        <thead>
+                            <tr>
+                                <th class="col-id">ល.រ</th>
+                                <th>គោរមងារ</th>
+                                <th>នាមត្រកូល និងនាមខ្លួន</th>
+                                <th>តួនាទី / មុខតំណែង</th>
+                                <th>កម្រងសាលាទទួលបន្ទុក</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-cluster"></tbody>
+                    </table>
+                </div>
+                <div id="no-data-cluster" class="no-data-msg">
+                    <i class="fa-solid fa-folder-open"></i> មិនមានទិន្នន័យស្របនឹងការស្វែងរករបស់អ្នកឡើយ។
+                </div>
+            </div>
+
+        </section>
+        
+        <footer class="app-footer">
+            រៀបចំដោយ៖ <strong>អ៊ាង យ៉ាឌីន (Eang Yadin) ICT ខេត្តព្រៃវែង</strong>
+        </footer>
+
+    </main>
+
+    <script>
+        // ទីនេះគឺជាទិន្នន័យមន្ត្រីស្រុក (៣៣នាក់)
+        const districtList = [
+            {"id": 1, "prefix": "លោក", "last_name": "ងួន", "first_name": "ចំរើន", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកកញ្ជ្រៀច"},
+            {"id": 2, "prefix": "លោក", "last_name": "កាន់", "first_name": "ណេត", "role": "នាយសាលាបឋមសិក្សា ពោធិស្រែ", "location": "ស្រុកកញ្ជ្រៀច"},
+            {"id": 3, "prefix": "លោក", "last_name": "និល", "first_name": "សម័យ", "role": "នាយកសាលាបឋមសិក្សា ពោធិទង", "location": "ស្រុកកញ្ជ្រៀច"},
+            {"id": 4, "prefix": "លោក", "last_name": "ជូ", "first_name": "ម៉ៃ", "role": "អនុប្រធានការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកបាភ្នំ"},
+            {"id": 5, "prefix": "លោក", "last_name": "យង់", "first_name": "យឿន", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកបាភ្នំ"},
+            {"id": 6, "prefix": "លោក", "last_name": "ខុម", "first_name": "រ៉ាដូ", "role": "លេខាធិការសាលាបឋមសិក្សាជ្រៃឧត្តម", "location": "ស្រុកបាភ្នំ"},
+            {"id": 7, "prefix": "លោក", "last_name": "មុំ", "first_name": "មាន", "role": "នាយកបឋមសិក្សាហ៊ុនសែនកំចាយមារ", "location": "ស្រុកកំចាយមារ"},
+            {"id": 8, "prefix": "លោក", "last_name": "ង៉ោ", "first_name": "ហៃ", "role": "នាយកបឋមសិក្សាគំនុំ", "location": "ស្រុកកំចាយមារ"},
+            {"id": 9, "prefix": "លោក", "last_name": "ម៉ូយ", "first_name": "ម៉ាក់", "role": "គ្រូបង្រៀនបឋមសិក្សាក្របៅចាស់", "location": "ស្រុកកំចាយមារ"},
+            {"id": 10, "prefix": "លោក", "last_name": "ផន", "first_name": "ចាន់ណា", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកស៊ីធរកណ្តាល"},
+            {"id": 11, "prefix": "លោក", "last_name": "អោម", "first_name": "ហុងគ្រី", "role": "នាយកសាលាបឋមសិក្សាព្រៃព្រហ្ម", "location": "ស្រុកស៊ីធរកណ្តាល"},
+            {"id": 12, "prefix": "លោក", "last_name": "យ៉ុន", "first_name": "សុជាតិ", "role": "លេខាធិការសាលាបឋមសិក្សាព្រៃស្លា", "location": "ស្រុកពារាំង"},
+            {"id": 13, "prefix": "លោក", "last_name": "វ័ន", "first_name": "សុភា", "role": "គ្រូបង្រៀនសាលាបឋមសិក្សាព្រៃព្នៅ", "location": "ស្រុកពារាំង"},
+            {"id": 14, "prefix": "លោកស្រី", "last_name": "ស៊ុន", "first_name": "ហ៊ាន", "role": "អនុប្រធានការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ក្រុងព្រៃវែង"},
+            {"id": 15, "prefix": "លោកស្រី", "last_name": "ហឿង", "first_name": "បុប្ផា", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ក្រុងព្រៃវែង"},
+            {"id": 16, "prefix": "លោកស្រី", "last_name": "សែត", "first_name": "ស្រីល័ក្ខ", "role": "អនុប្រធានការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកពោធិ៍រៀង"},
+            {"id": 17, "prefix": "លោក", "last_name": "ខូវ", "first_name": "អូន", "role": "នាយករងបឋមសិក្សា ព្រែកតាសរ", "location": "ស្រុកពោធិ៍រៀង"},
+            {"id": 18, "prefix": "លោក", "last_name": "គាក", "first_name": "សុវណ្ណនី", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកមេសាង"},
+            {"id": 19, "prefix": "លោក", "last_name": "អូម", "first_name": "គក់", "role": "នាយកសាលាបឋមសិក្សាឬស្សីទ្វារ", "location": "ស្រុកមេសាង"},
+            {"id": 20, "prefix": "លោក", "last_name": "សំអឿន", "first_name": "សាវ៉ាន", "role": "លេខាធិការបឋម.ត្រពាំងជ្រែ", "location": "ស្រុកមេសាង"},
+            {"id": 21, "prefix": "លោកស្រី", "last_name": "ឈាង", "first_name": "មុនីចន្ថា", "role": "អនុប្រធានការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកព្រះស្តេច"},
+            {"id": 22, "prefix": "កញ្ញា", "last_name": "សុវិជ្ជា", "first_name": "សែនថ្លា", "role": "គ្រូបង្រៀនបឋម.ប្រមូលព្រហ្ម", "location": "ស្រុកព្រះស្តេច"},
+            {"id": 23, "prefix": "លោក", "last_name": "ម៉ៅ", "first_name": "ពិសិដ្ឋ", "role": "មន្រ្តីការិយាល័យស្រុកកំពង់ត្របែក", "location": "ស្រុកកំពង់ត្របែក"},
+            {"id": 24, "prefix": "លោក", "last_name": "វន្ត", "first_name": "ហឿន", "role": "នាយកសាលាបឋមសិក្សាគ្រើល", "location": "ស្រុកកំពង់ត្របែក"},
+            {"id": 25, "prefix": "លោក", "last_name": "ខឹម", "first_name": "សំអុន", "role": "នាយកសាលាបឋមសិក្សាទួលរកា", "location": "ស្រុកកំពង់ត្របែក"},
+            {"id": 26, "prefix": "លោក", "last_name": "ហ៊េល", "first_name": "ប៊ុនរ៉េត", "role": "គ្រូបង្រៀនបឋម.ពញាកើត", "location": "ស្រុកកំពង់ត្របែក"},
+            {"id": 27, "prefix": "លោកស្រី", "last_name": "ឡាង", "first_name": "ឌីណា", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកពាមជរ"},
+            {"id": 28, "prefix": "លោក", "last_name": "ម៉ុន", "first_name": "ម៉ូ", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកពាមជរ"},
+            {"id": 29, "prefix": "លោក", "last_name": "ម៉ៅ", "first_name": "សុវណ្ណារិទ្ធ", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកស្វាយអន្ទរ"},
+            {"id": 30, "prefix": "លោកស្រី", "last_name": "សាំង", "first_name": "គឹមហុន", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកស្វាយអន្ទរ"},
+            {"id": 31, "prefix": "លោក", "last_name": "ជូ", "first_name": "ម៉ៃ", "role": "មន្រ្តីការិ. អប់រំ​ យុវជន និងកីឡា", "location": "ស្រុកស្វាយអន្ទរ"},
+            {"id": 32, "prefix": "លោក", "last_name": "ហ៊ុន", "first_name": "សារឿន", "role": "មន្រ្តីការិយាល័យស្រុកពាមរក៍", "location": "ស្រុកពាមរក៍"},
+            {"id": 33, "prefix": "លោក", "last_name": "កែវ", "first_name": "សារ៉ែន", "role": "នាយកសាលាបឋមសិក្សាពាមរក៍", "location": "ស្រុកពាមរក៍"}
+        ];
+
+        // ទីនេះគឺជាទិន្នន័យមន្ត្រីកម្រង (១០៥នាក់)
+        const clusterList = [
+            {"id": 1, "prefix": "កញ្ញា", "last_name": "សុម៉េត", "first_name": "នីតា", "role": "គ្រូបង្រៀនបឋមសិក្សា ពោធិទង", "cluster": "កម្រងកញ្ជ្រៀច"},
+            {"id": 2, "prefix": "លោក", "last_name": "ឡា", "first_name": "ទូច", "role": "លេខាធិការបឋមសិក្សា អង្គប្រជុំ", "cluster": "កម្រងថ្មពូន"},
+            {"id": 3, "prefix": "កញ្ញា", "last_name": "ស៊ីណា", "first_name": "សុដាលីន", "role": "លេខាធិការបឋមសិក្សា ត្នោត", "cluster": "កម្រងត្នោត"},
+            {"id": 4, "prefix": "លោក", "last_name": "ជឹម", "first_name": "សុផារ៉ា", "role": "លេខាធិការបឋមសិក្សា គោកគង់លិច", "cluster": "កម្រងគោកគង់លិច"},
+            {"id": 5, "prefix": "លោក", "last_name": "អឿន", "first_name": "កំសាន", "role": "គ្រូបង្រៀនបឋមសិក្សា ស្វាយរមៀត", "cluster": "កម្រងស្វាយរមៀត"},
+            {"id": 6, "prefix": "លោក", "last_name": "ឡៃ", "first_name": "ពន្លឺ", "role": "លេខាធិការបឋមសិក្សា ជ្រៃម្រាក់", "cluster": "កម្រងគោកគង់កើត"},
+            {"id": 7, "prefix": "លោក", "last_name": "ម៉ន", "first_name": "វិច្ឆិកា", "role": "លេខាធិការបឋមសិក្សា ស្ប៉ោងសារ៉ាតចំបក់", "cluster": "កម្រងកណ្តាច់"},
+            {"id": 8, "prefix": "លោក", "last_name": "ប៊ិន", "first_name": "សុខម៉ាឡែន", "role": "នាយកបឋមសិក្សា ពោធិព្រឹក្សា", "cluster": "កម្រងទួលត្នោត"},
+            {"id": 9, "prefix": "លោក", "last_name": "សូ", "first_name": "វណ្ណី", "role": "លេខាធិការបឋមសិក្សា សិរីសន្ធាយ", "cluster": "កម្រងសិរីសន្ធាយ"},
+            {"id": 10, "prefix": "លោក", "last_name": "ជា", "first_name": "ចិត្ត", "role": "គ្រូបង្រៀនបឋមសិក្សា ព្រះរាជមានជ័យ", "cluster": "កម្រងគោកសណ្តែក"},
+            {"id": 11, "prefix": "លោក", "last_name": "ឃិន", "first_name": "សុវណ្ណារិទ្ធ", "role": "គ្រូបង្រៀនបឋមសិក្សា ក្តីដូង", "cluster": "កម្រងនាគរង្សី"},
+            {"id": 12, "prefix": "លោក", "last_name": "ខឹម", "first_name": "រី", "role": "លេខាធិការបឋមសិក្សា កំរ៉ែង", "cluster": "កម្រងកំរ៉ែង"},
+            {"id": 13, "prefix": "លោក", "last_name": "ធឿន", "first_name": "តន", "role": "គ្រូបង្រៀនបឋមសិក្សា ច្រកស្វាយ", "cluster": "កម្រងបាខៅ"},
+            {"id": 14, "prefix": "លោក", "last_name": "ខៀវ", "first_name": "ឡុន", "role": "គ្រូបង្រៀនបឋមសិក្សា ហ៊ុន សែន ឈើកាច់", "cluster": "កម្រងឈើកាច់"},
+            {"id": 15, "prefix": "លោក", "last_name": "លាង", "first_name": "ពេជជីវ័ន្ត", "role": "បណ្ណារក្សបឋមសិក្សា ប្រស្រែ", "cluster": "កម្រងប្រស្រែ"},
+            {"id": 16, "prefix": "កញ្ញា", "last_name": "វន់ថា", "first_name": "ស៊ីផេង", "role": "គ្រូបង្រៀនបឋមសិក្សា ជ្រៃឧត្តម", "cluster": "កម្រងជើងភ្នំ"},
+            {"id": 17, "prefix": "លោក", "last_name": "ម៉ន", "first_name": "សាមិត្ត", "role": "លេខាកម្រងបឋមសិក្សា ធ្លក", "cluster": "កម្រងស្ពឺ(ខ)"},
+            {"id": 18, "prefix": "លោក", "last_name": "ណាន", "first_name": "ល័ក្ខ", "role": "គ្រូបង្រៀនបឋមសិក្សា ម៉ក់សែមព្រៃទួល", "cluster": "កម្រងក្របៅចាស់"},
+            {"id": 19, "prefix": "លោកស្រី", "last_name": "ម៉ាន់", "first_name": "សុជាតា", "role": "នាយករងបឋមសិក្សា ជោរ៍", "cluster": "កម្រងកំចាយមារ"},
+            {"id": 20, "prefix": "លោក", "last_name": "សាន", "first_name": "ចិត្រា", "role": "គ្រូបង្រៀនបឋមសិក្សា ជាច", "cluster": "កម្រងជាច"},
+            {"id": 21, "prefix": "លោក", "last_name": "យ៉ាន", "first_name": "ចាន់រ៉ា", "role": "លេខាធិការបឋមសិក្សា ទួលរវៀង", "cluster": "កម្រងព្រៃធំ"},
+            {"id": 22, "prefix": "លោក", "last_name": "គា", "first_name": "សុខជា", "role": "បណ្ណារក្សបឋមសិក្សាទួលធ្នង់", "cluster": "កម្រងស្មោង"},
+            {"id": 23, "prefix": "លោក", "last_name": "ប៉ាវ", "first_name": "ចាន់", "role": "គ្រូបង្រៀនបឋមសិក្សា ទួលសែនជ័យ", "cluster": "កម្រងដូនកឹង"},
+            {"id": 24, "prefix": "លោកស្រី", "last_name": "ប៊ូ", "first_name": "កញ្ញា", "role": "លេខាធិការបឋមមិត្តភាពកម្ពុជាឥណ្ឌូនេស៊ីច្រេស", "cluster": "កម្រងច្រេស"},
+            {"id": 25, "prefix": "លោក", "last_name": "គង់", "first_name": "រ៉ាត់", "role": "នាយករងបឋមសិក្សា មុនីរតន៍", "cluster": "កម្រងសង្កែរ"},
+            {"id": 26, "prefix": "លោក", "last_name": "ហ័រ", "first_name": "សេងហួត", "role": "គ្រូបង្រៀនបឋមសិក្សា ស្វាយបូព្រឹក្ស", "cluster": "កម្រងស្វាយបូព្រឹក្ស"},
+            {"id": 27, "prefix": "លោក", "last_name": "ភីន", "first_name": "ចាន់", "role": "គ្រូបង្រៀនបឋមសិក្សា ក្រចាប", "cluster": "កម្រងព្រៃខ្លា"},
+            {"id": 28, "prefix": "លោក", "last_name": "ចក់", "first_name": "សេងហាត", "role": "លេខាធិការបឋមសិក្សា ខ្យោក", "cluster": "កម្រងពពឹស"},
+            {"id": 29, "prefix": "លោក", "last_name": "សេង", "first_name": "សុនន្ទ", "role": "លេខាធិការបឋមសិក្សា ព្រៃតាម៉ុក", "cluster": "កម្រងស្វាយអាត់"},
+            {"id": 30, "prefix": "លោក", "last_name": "ថា", "first_name": "ភារុន", "role": "គ្រូបង្រៀនបឋមសិក្សា ព្រៃជ្រាំង", "cluster": "កម្រងព្រៃជ្រាំង"},
+            {"id": 31, "prefix": "លោក", "last_name": "ព្រឹម", "first_name": "ហឿន", "role": "លេខាធិការបឋមសិក្សា ភ្នំគង់", "cluster": "កម្រងមេបុណ្យ"},
+            {"id": 32, "prefix": "លោក", "last_name": "សេង", "first_name": "មន្នីរតន៍", "role": "លេខាធិការបឋមសិក្សា អង្គរទ្រេត", "cluster": "កម្រងអង្គរទ្រេត"},
+            {"id": 33, "prefix": "លោក", "last_name": "ដោក", "first_name": "សិរីសក្តិ", "role": "នាយកបឋមសិក្សា ព្រៃរូង", "cluster": "កម្រងដំរីពួន"},
+            {"id": 34, "prefix": "លោក", "last_name": "គាង", "first_name": "សីហា", "role": "គ្រូបង្រៀនបឋមសិក្សា ស្វាយសង្គម", "cluster": "កម្រងព្រហូត"},
+            {"id": 35, "prefix": "លោក", "last_name": "ហាន", "first_name": "ហុង", "role": "លេខាធិការបឋមសិក្សា ទឹកថ្លា", "cluster": "កម្រងទឹកថ្លា"},
+            {"id": 36, "prefix": "លោក", "last_name": "រឹម", "first_name": "ធារូ", "role": "នាយករងបឋមសិក្សា ពានា", "cluster": "កម្រងពានា"},
+            {"id": 37, "prefix": "លោក", "last_name": "ហ៊ឹម", "first_name": "សេងលុយ", "role": "លេខាធិការបឋមសិក្សា ព្រៃដើមថ្នឹង", "cluster": "កម្រងឬស្សីសាញ់"},
+            {"id": 38, "prefix": "លោក", "last_name": "ដយ", "first_name": "ម៉េងលាង", "role": "គ្រូបង្រៀនបឋមសិក្សា ពោធិ៍ទី", "cluster": "កម្រងខ្នារ"},
+            {"id": 39, "prefix": "លោក", "last_name": "ឈឹង", "first_name": "សុឃឿន", "role": "នាយករងបឋមសិក្សា ហ៊ុន សែន រលាំង", "cluster": "កម្រងអន្លង់សរ៍"},
+            {"id": 40, "prefix": "លោក", "last_name": "គង់", "first_name": "សីហា", "role": "គ្រូបង្រៀនបឋមសិក្សា ហ៊ុនសែនអំបែងចេះ", "cluster": "កម្រងព្រែកសណ្តែក"},
+            {"id": 41, "prefix": "លោកស្រី", "last_name": "ខា", "first_name": "ស្រីលីន", "role": "បណ្ណារក្សបឋមសិក្សា ជ្រៃឃ្មុំ", "cluster": "កម្រងព្នៅ"},
+            {"id": 42, "prefix": "លោក", "last_name": "ឡុង", "first_name": "រិទ្ធី", "role": "គ្រូបង្រៀនបឋមសិក្សា ហ៊ុន សែន ស្គាស្រុក", "cluster": "កម្រងផាត់សណ្តោង"},
+            {"id": 43, "prefix": "លោក", "last_name": "ហេង", "first_name": "សៀកឡុង", "role": "លេខាធិការបឋមសិក្សា អង្គាសដី", "cluster": "កម្រងព្រៃព្នៅ"},
+            {"id": 44, "prefix": "លោក", "last_name": "លឿង", "first_name": "រតនៈ", "role": "លេខាធិការបឋមសិក្សា កញ្ចំ", "cluster": "កម្រងកញ្ចំ"},
+            {"id": 45, "prefix": "លោក", "last_name": "ម៉េន", "first_name": "វណ្ណៈ", "role": "គ្រូបង្រៀនបឋមសិក្សា គកធំ", "cluster": "កម្រងព្រៃក្រឡាញ់"},
+            {"id": 46, "prefix": "លោកស្រី", "last_name": "សោម", "first_name": "ចរិយា", "role": "លេខាធិការបឋមសិក្សា សតហសស្នាយពល", "cluster": "កម្រងស្នាយពល"},
+            {"id": 47, "prefix": "លោក", "last_name": "លាង", "first_name": "សៀងហៃ", "role": "គ្រូបង្រៀនបឋមសិក្សា ព្រៃស្នៀត", "cluster": "កម្រងព្រៃស្នៀត"},
+            {"id": 48, "prefix": "លោកស្រី", "last_name": "ភួង", "first_name": "បុប្ផា", "role": "លេខាធិកាបឋមសិក្សា ពាមអំពិល", "cluster": "កម្រងវៃវេទ"},
+            {"id": 49, "prefix": "លោក", "last_name": "សយ", "first_name": "ពន្លក", "role": "លេខាធិការបឋមសិក្សា កំពង់ពពិល", "cluster": "កម្រងកំពង់ពពិល"},
+            {"id": 50, "prefix": "លោកស្រី", "last_name": "ស៊ា", "first_name": "វួចអេង", "role": "គ្រូបង្រៀនបឋមសិក្សា យោត", "cluster": "កម្រងមេសរប្រចាន់"},
+            {"id": 51, "prefix": "លោក", "last_name": "ស៊ាម", "first_name": "មករា", "role": "លេខាធិការបឋមសិក្សា ពេជ្រមុនីរត្ន", "cluster": "កម្រងមានជ័យ"},
+            {"id": 52, "prefix": "លោក", "last_name": "សុន", "first_name": "ស៊ាន", "role": "គ្រូបង្រៀនបឋមសិក្សា សតជហសព្រៃវែងក្រុង", "cluster": "កម្រងព្រៃវែងក្រុង"},
+            {"id": 53, "prefix": "លោក", "last_name": "ផាត", "first_name": "សីហាក់", "role": "គ្រូបង្រៀនបឋមសិក្សា តាកោ", "cluster": "កម្រងតាកោ"},
+            {"id": 54, "prefix": "លោកស្រី", "last_name": "ហន", "first_name": "ស្រីលីន", "role": "គ្រូបង្រៀនបឋមសិក្សា ស្វាយសុខោ", "cluster": "កម្រងជើងទឹក"},
+            {"id": 55, "prefix": "លោកស្រី", "last_name": "រស់", "first_name": "ស្រីណេ", "role": "គ្រូបង្រៀនបឋមសិក្សា ហ៊ុនសែន បារាយណ៍", "cluster": "កម្រងបារាយណ៍"},
+            {"id": 56, "prefix": "លោក", "last_name": "ជាង", "first_name": "សារ៉ាន់", "role": "គ្រូបង្រៀនបឋមសិក្សា វត្តស្វាយ", "cluster": "កម្រងព្រៃកន្លោង"},
+            {"id": 57, "prefix": "លោក", "last_name": "អ៊ុល", "first_name": "អាត", "role": "គ្រូបង្រៀនបឋមសិក្សា ព្រែកផ្គាំ", "cluster": "កម្រងព្រែកអន្ទះ"},
+            {"id": 58, "prefix": "លោក", "last_name": "ស៊ុំ", "first_name": "ស៊ីថា", "role": "គ្រូបង្រៀនបឋមសិក្សា អន្លង់ទ្រា", "cluster": "កម្រងអន្លង់ទ្រា"},
+            {"id": 59, "prefix": "លោក", "last_name": "វ៉ាន់", "first_name": "វិសាន់", "role": "គ្រូបង្រៀនបឋមសិក្សា តាព្រះ", "cluster": "កម្រងព្រែកតាសរ"},
+            {"id": 60, "prefix": "លោក", "last_name": "ឆាយ", "first_name": "រស្មី", "role": "ICTបឋមសិក្សា ជាស៊ីមអង្គរយស", "cluster": "កម្រងពោធិ៍រៀង"},
+            {"id": 61, "prefix": "លោកស្រី", "last_name": "ឡេង", "first_name": "សុខលាង", "role": "គ្រូបង្រៀនបឋមសិក្សា កំពង់ឫស្សី", "cluster": "កម្រងត្នោត"},
+            {"id": 62, "prefix": "លោក", "last_name": "ផាត", "first_name": "សុភឿន", "role": "លេខាធិការសាលាបឋមសិក្សា មេសាង", "cluster": "កម្រងព្រៃរំដេង"},
+            {"id": 63, "prefix": "លោកស្រី", "last_name": "សុខជា", "first_name": "ស្រីនិច", "role": "គ្រូបង្រៀនបឋមសិក្សា អំពិលទោល", "cluster": "កម្រងអំពិលទាប"},
+            {"id": 64, "prefix": "លោក", "last_name": "រំចង់", "first_name": "សុធី", "role": "គ្រូបង្រៀនបឋមសិក្សា សំរោង", "cluster": "កម្រងជីផុច"},
+            {"id": 65, "prefix": "លោក", "last_name": "ជា", "first_name": "ណាន", "role": "គ្រូបង្រៀនបឋមសិក្សា អង្គរឃ្លោកថ្មី", "cluster": "កម្រងត្រពាំងស្រែ"},
+            {"id": 66, "prefix": "លោក", "last_name": "ពេជ្រ", "first_name": "ផុន", "role": "នាយករងបឋមសិក្សា ទួលតាសែន", "cluster": "កម្រងអង្គរស"},
+            {"id": 67, "prefix": "លោក", "last_name": "ដារ៉ា", "first_name": "ឃីន", "role": "គ្រូបង្រៀនបឋមសិក្សា ស្វាយជ្រុំ", "cluster": "កម្រងស្វាយជ្រុំ"},
+            {"id": 68, "prefix": "លោក", "last_name": "ផល", "first_name": "ខេមរា", "role": "លេខាធិការបឋមសិក្សា ព្រហារ", "cluster": "កម្រងច័ន្ទក្រឹស្នា"},
+            {"id": 69, "prefix": "លោក", "last_name": "ឃន", "first_name": "មករា", "role": "គ្រូបង្រៀនបឋមសិក្សា សន្លុង", "cluster": "កម្រងព្រៃឃ្នេស"},
+            {"id": 70, "prefix": "លោក", "last_name": "ខ្វាន់", "first_name": "ភក្រ្តា", "role": "លេខាធិការបឋមសិក្សាអង្គរអង្គ១", "cluster": "កម្រងព្រែកក្របៅ"},
+            {"id": 71, "prefix": "លោកស្រី", "last_name": "ស៊ាន", "first_name": "លីនដា", "role": "គ្រូបង្រៀនបឋមសិក្សាសង្រ្គោះកុមារ", "cluster": "កម្រងសាមគ្គីកុមារ"},
+            {"id": 72, "prefix": "លោក", "last_name": "តួ", "first_name": "ភក្រ្តា", "role": "គ្រូបង្រៀនបឋមសិក្សា កោះរកា", "cluster": "កម្រងព្រែកសំបួរ"},
+            {"id": 73, "prefix": "លោក", "last_name": "ឈន", "first_name": "ឆៃ", "role": "គ្រូបង្រៀនបឋមសិក្សា តាពូង", "cluster": "កម្រងឈើទាល"},
+            {"id": 74, "prefix": "លោក", "last_name": "រ៉េន", "first_name": "បូរី", "role": "លេខាធិការបឋមសិក្សា ទួលសាំង", "cluster": "កម្រងអំពៅព្រៃ"},
+            {"id": 75, "prefix": "លោក", "last_name": "មាឃ", "first_name": "បូរ៉ាន់", "role": "គ្រូបង្រៀនបឋមសិក្សា ទឹកវិល", "cluster": "កម្រងក្រាំងស្ករ"},
+            {"id": 76, "prefix": "លោក", "last_name": "ផា", "first_name": "សីហា", "role": "លេខាធិការបឋមសិក្សា ទួលជ្រៃ", "cluster": "កម្រងអង្គររាជ្យ"},
+            {"id": 77, "prefix": "លោក", "last_name": "ហួត", "first_name": "ភិរម្យ", "role": "គ្រូបង្រៀនបឋមសិក្សា ប្របុះរលួយ", "cluster": "កម្រងបន្ទាយចក្រី"},
+            {"id": 78, "prefix": "លោក", "last_name": "ឡេង", "first_name": "ចិត្ត", "role": "គ្រូបង្រៀនបឋមសិក្សា អំពិល", "cluster": "កម្រងបឹងដោល"},
+            {"id": 79, "prefix": "លោក", "last_name": "យុនថាត", "first_name": "មករា", "role": "គ្រូបង្រៀនបឋមសិក្សា ព្រះអង្គពាន់", "cluster": "កម្រងជៃកំពក"},
+            {"id": 80, "prefix": "លោក", "last_name": "ហ៊ួត", "first_name": "លីហ៊ាន", "role": "គ្រូបង្រៀនសាលាបឋមសិក្សា តាម៉ៅ", "cluster": "កម្រងរាធរ"},
+            {"id": 81, "prefix": "លោកស្រី", "last_name": "សួន", "first_name": "ណាវី", "role": "គ្រូបង្រៀនបឋមសិក្សា ក្តីត្រឹប", "cluster": "កម្រងល្វា"},
+            {"id": 82, "prefix": "លោក", "last_name": "សំរិត", "first_name": "សាបាន", "role": "គ្រូបង្រៀនបឋមសិក្សា ពោធិរតនារាម", "cluster": "កម្រងកំពង់សឹង"},
+            {"id": 83, "prefix": "លោក", "last_name": "រ័ត្ន", "first_name": "ប៊ុណ្ណា", "role": "គ្រូបង្រៀនបឋមសិក្សា ក្រាំងស្វាយ", "cluster": "កម្រងក្រាំងស្វាយ"},
+            {"id": 84, "prefix": "លោក", "last_name": "ស៊ូ", "first_name": "ផល្លា", "role": "គ្រូបង្រៀនបឋមសិក្សា ព្រៃទ័ព", "cluster": "កម្រងព្រះស្តេច"},
+            {"id": 85, "prefix": "លោក", "last_name": "នាង", "first_name": "ហាក់", "role": "គ្រូបង្រៀនបឋមសិក្សា តាង៉ក", "cluster": "កម្រងសទ្ធា"},
+            {"id": 86, "prefix": "លោក", "last_name": "ស៊ាប", "first_name": "សំអូន", "role": "គ្រូបង្រៀនបឋមសិក្សា សុន្រ្ទាជ័យ", "cluster": "កម្រងសេនារាជឧត្តម"},
+            {"id": 87, "prefix": "លោក", "last_name": "មុំ", "first_name": "សុវណ្ណារ៉េត", "role": "នាយករងបឋម.សតហសកំពង់ត្របែក", "cluster": "កម្រងកំពង់ត្របែក"},
+            {"id": 88, "prefix": "លោក", "last_name": "ឈួន", "first_name": "សុទ្ធី", "role": "នាយករងបឋមសិក្សា ភ្លង", "cluster": "កម្រងប្រាសាទ"},
+            {"id": 89, "prefix": "លោក", "last_name": "ចឹម", "first_name": "ច័ន្ទភីរ៉ូ", "role": "លេខាធិការបឋមសិក្សា កន្សោមអក", "cluster": "កម្រងកន្សោមអក"},
+            {"id": 90, "prefix": "លោក", "last_name": "ចំរើន", "first_name": "សារិទ្ធ", "role": "នាយកបឋមសិក្សា ស្គា", "cluster": "កម្រងគោកខ្ចក"},
+            {"id": 91, "prefix": "លោក", "last_name": "ជា", "first_name": "សំរឹត", "role": "លេខាធិការបឋមសិក្សា ព្រះឈរ", "cluster": "កម្រងព្រៃឈរ"},
+            {"id": 92, "prefix": "លោក", "last_name": "រាជ", "first_name": "កុម្ភៈ", "role": "នាយកបឋមសិក្សា ពោធិ៍", "cluster": "កម្រងប្រធាតុ"},
+            {"id": 93, "prefix": "លោក", "last_name": "ស៊ន់", "first_name": "ស៊ីវរ៉ង់", "role": "លេខាធិការបឋមសិក្សា សំរោង", "cluster": "កម្រងជ្រៃ"},
+            {"id": 94, "prefix": "លោកស្រី", "last_name": "នៅ", "first_name": "សុណា", "role": "លេខាធិការបឋមសិក្សា អន្សោង", "cluster": "កម្រងអន្សោង"},
+            {"id": 95, "prefix": "លោកស្រី", "last_name": "សី", "first_name": "រចនា", "role": "គ្រូបង្រៀនបឋមសិក្សា តាមូង", "cluster": "កម្រងថ្កូវ"},
+            {"id": 96, "prefix": "លោក", "last_name": "សៀក", "first_name": "ហៃ", "role": "លេខាធិការបឋមសិក្សា បេងបូរី", "cluster": "កម្រងព្រៃពោន"},
+            {"id": 97, "prefix": "លោក", "last_name": "ស៊ឹម", "first_name": "បូរី", "role": "លេខាកម្រងបឋមសិក្សា ពេជ្ជីរតន៍", "cluster": "ចាម"},
+            {"id": 98, "prefix": "លោក", "last_name": "អ៊ី", "first_name": "វិសិទ្ធ", "role": "លេខាបឋមសិក្សា ពញាកើត", "cluster": "កម្រងជាងដែក"},
+            {"id": 99, "prefix": "លោក", "last_name": "ប្រាក់", "first_name": "ធឿន", "role": "នាយកបឋមសិក្សា ពាមមន្ទារ", "cluster": "កម្រងពាមមន្ទារ"},
+            {"id": 100, "prefix": "លោក", "last_name": "វ៉ា", "first_name": "សុបញ្ញា", "role": "គ្រូបង្រៀនបឋមសិក្សា ពាមរក៍", "cluster": "កម្រងពាមរក៍"},
+            {"id": 101, "prefix": "លោក", "last_name": "សន", "first_name": "វិចិត្រ", "role": "នាយកបឋមសិក្សា បាបោង", "cluster": "កម្រងពន្លៃ"},
+            {"id": 102, "prefix": "លោក", "last_name": "យឺន", "first_name": "ស៊ីម", "role": "គ្រូបង្រៀនបឋមសិក្សា បរនហស ឧត្តមសមាគម", "cluster": "កម្រងឧត្តម"},
+            {"id": 103, "prefix": "លោក", "last_name": "ជៃ", "first_name": "សំអេង", "role": "គ្រូបង្រៀនបឋមសិក្សា សតហស ព្រែកខ្សាយ(ខ)", "cluster": "កម្រងស្ទឹងស្លូត"},
+            {"id": 104, "prefix": "លោក", "last_name": "រស់", "first_name": "សារឿន", "role": "នាយិការបឋមសិក្សា ពាមមានជ័យ", "cluster": "កម្រងពាមមានជ័យ"},
+            {"id": 105, "prefix": "លោក", "last_name": "ថន", "first_name": "ធាន", "role": "នាយកបឋមសិក្សា ព្រៃកណ្តៀង", "cluster": "កម្រងព្រៃកណ្តៀង"}
+        ];
+
+        // ដំណើរការកម្មវិធី និងបញ្ចូលទិន្នន័យចូលតារាង
+        document.addEventListener("DOMContentLoaded", () => {
+            renderTable('body-district', districtList, true);
+            renderTable('body-cluster', clusterList, false);
+            
+            document.getElementById('count-district').innerText = `${districtList.length} នាក់`;
+            document.getElementById('count-cluster').innerText = `${clusterList.length} នាក់`;
+            
+            document.getElementById('app-search').addEventListener('input', executeSearch);
+        });
+
+        // អនុគមន៍សម្រាប់គូរតារាង
+        function renderTable(elementId, data, isDistrict) {
+            const tbody = document.getElementById(elementId);
+            tbody.innerHTML = "";
+            
+            data.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                
+                const tdId = document.createElement('td');
+                tdId.className = 'col-id';
+                tdId.innerText = index + 1;
+                tr.appendChild(tdId);
+                
+                const tdPrefix = document.createElement('td');
+                tdPrefix.innerText = item.prefix;
+                tr.appendChild(tdPrefix);
+                
+                const tdName = document.createElement('td');
+                tdName.className = 'name-highlight';
+                tdName.innerText = `${item.last_name} ${item.first_name}`;
+                tr.appendChild(tdName);
+                
+                const tdRole = document.createElement('td');
+                tdRole.innerText = item.role;
+                tr.appendChild(tdRole);
+                
+                const tdLocation = document.createElement('td');
+                const spanBadge = document.createElement('span');
+                if (isDistrict) {
+                    spanBadge.className = 'badge badge-district';
+                    spanBadge.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${item.location}`;
+                } else {
+                    spanBadge.className = 'badge badge-cluster';
+                    spanBadge.innerHTML = `<i class="fa-solid fa-school-flag"></i> ${item.cluster}`;
+                }
+                tdLocation.appendChild(spanBadge);
+                tr.appendChild(tdLocation);
+                
+                tbody.appendChild(tr);
+            });
+        }
+
+        // អនុគមន៍សម្រាប់ប្តូរ Tab ទៅមក
+        function switchView(tabId, btnElement) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+            
+            executeSearch();
+        }
+
+        // អនុគមន៍សម្រាប់ស្វែងរកទិន្នន័យ (Search)
+        function executeSearch() {
+            const query = document.getElementById('app-search').value.toLowerCase().trim();
+            
+            const districtRows = document.querySelectorAll('#body-district tr');
+            let matchedDistrictCount = 0;
+            districtRows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    row.style.display = '';
+                    matchedDistrictCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            document.getElementById('no-data-district').style.display = matchedDistrictCount === 0 ? 'block' : 'none';
+            document.getElementById('table-district').style.display = matchedDistrictCount === 0 ? 'none' : 'table';
+
+            const clusterRows = document.querySelectorAll('#body-cluster tr');
+            let matchedClusterCount = 0;
+            clusterRows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    row.style.display = '';
+                    matchedClusterCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            document.getElementById('no-data-cluster').style.display = matchedClusterCount === 0 ? 'block' : 'none';
+            document.getElementById('table-cluster').style.display = matchedClusterCount === 0 ? 'none' : 'table';
+        }
+    </script>
+</body>
+</html>
